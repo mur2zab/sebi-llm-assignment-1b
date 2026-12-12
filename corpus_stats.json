@@ -1,0 +1,115 @@
+{
+  "config": {
+    "min_page_chars": 200,
+    "shingle_size": 5,
+    "jaccard_threshold": 0.85,
+    "language_detector": "langdetect (seed=0)"
+  },
+  "stage_stats": [
+    {
+      "stage": "0_raw_extraction",
+      "num_docs": 6,
+      "total_pages": 425,
+      "total_words": 138770,
+      "total_chars": 918032
+    },
+    {
+      "stage": "1_length_filter (>=200 chars)",
+      "num_docs": 6,
+      "total_pages": 423,
+      "total_words": 138737,
+      "total_chars": 917823
+    },
+    {
+      "stage": "2_deduplication (SHA-256 + Jaccard>=0.85)",
+      "exact_dups_removed": 0,
+      "near_dups_removed": 0,
+      "num_docs": 6,
+      "total_pages": 423,
+      "total_words": 138737,
+      "total_chars": 917823
+    },
+    {
+      "stage": "3_language_filter (langdetect == 'en')",
+      "non_english_removed": 0,
+      "num_docs": 6,
+      "total_pages": 423,
+      "total_words": 138737,
+      "total_chars": 917823
+    }
+  ],
+  "reductions": [
+    {
+      "step": "Length filter",
+      "pages_removed": 2,
+      "words_removed": 33
+    },
+    {
+      "step": "Deduplication",
+      "pages_removed": 0,
+      "words_removed": 0
+    },
+    {
+      "step": "Language filter",
+      "pages_removed": 0,
+      "words_removed": 0
+    }
+  ],
+  "largest_reduction_step": {
+    "step": "Length filter",
+    "pages_removed": 2,
+    "words_removed": 33
+  },
+  "per_document": [
+    {
+      "document": "sebi_aif_2012",
+      "raw_pages": 102,
+      "kept_pages": 101,
+      "words": 34279,
+      "chars": 228867,
+      "txt_file": "domain_corpus/sebi_aif_2012.txt"
+    },
+    {
+      "document": "sebi_insider_trading_2015",
+      "raw_pages": 82,
+      "kept_pages": 82,
+      "words": 24953,
+      "chars": 165047,
+      "txt_file": "domain_corpus/sebi_insider_trading_2015.txt"
+    },
+    {
+      "document": "sebi_investment_advisers_2013",
+      "raw_pages": 43,
+      "kept_pages": 43,
+      "words": 15875,
+      "chars": 109023,
+      "txt_file": "domain_corpus/sebi_investment_advisers_2013.txt"
+    },
+    {
+      "document": "sebi_mutual_funds_2026",
+      "raw_pages": 88,
+      "kept_pages": 88,
+      "words": 31502,
+      "chars": 199732,
+      "txt_file": "domain_corpus/sebi_mutual_funds_2026.txt"
+    },
+    {
+      "document": "sebi_portfolio_managers_2020",
+      "raw_pages": 72,
+      "kept_pages": 71,
+      "words": 17043,
+      "chars": 113382,
+      "txt_file": "domain_corpus/sebi_portfolio_managers_2020.txt"
+    },
+    {
+      "document": "sebi_research_analysts_2014",
+      "raw_pages": 38,
+      "kept_pages": 38,
+      "words": 15085,
+      "chars": 101772,
+      "txt_file": "domain_corpus/sebi_research_analysts_2014.txt"
+    }
+  ],
+  "meets_300_page_minimum_raw": true,
+  "meets_300_page_minimum_cleaned": true
+}
