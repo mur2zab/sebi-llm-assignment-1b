@@ -1,0 +1,15 @@
+# Virtual environments & caches
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# macOS
+.DS_Store
+
+# Model outputs & checkpoints generated during GPU runs
+sebi_qlora_checkpoints/
+sebi_qlora_adapter/
+*.safetensors
+*.bin
+*.pt
