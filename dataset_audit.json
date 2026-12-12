@@ -1,0 +1,172 @@
+{
+  "total_pairs": 54,
+  "split_seed": 42,
+  "train_count": 43,
+  "eval_count": 11,
+  "avg_response_words": 44.69,
+  "min_response_words": 36,
+  "max_response_words": 54,
+  "avg_instruction_words": 14.22,
+  "sentence_count_distribution": {
+    "2": 54
+  },
+  "coverage_by_source_doc": {
+    "sebi_aif_2012": 9,
+    "sebi_insider_trading_2015": 9,
+    "sebi_investment_advisers_2013": 9,
+    "sebi_mutual_funds_2026": 9,
+    "sebi_portfolio_managers_2020": 9,
+    "sebi_research_analysts_2014": 9
+  },
+  "coverage_by_question_type": {
+    "comparative": 18,
+    "factual": 18,
+    "procedural": 18
+  },
+  "short_response_failures_lt_30_words": [],
+  "sentence_count_failures_outside_1_to_3": [],
+  "top_10_two_word_prefixes": [
+    [
+      "state the",
+      3
+    ],
+    [
+      "outline the",
+      2
+    ],
+    [
+      "describe how",
+      2
+    ],
+    [
+      "compare the",
+      2
+    ],
+    [
+      "differentiate between",
+      2
+    ],
+    [
+      "explain the",
+      2
+    ],
+    [
+      "detail the",
+      2
+    ],
+    [
+      "compare a",
+      2
+    ],
+    [
+      "contrast the",
+      2
+    ],
+    [
+      "what minimum",
+      1
+    ]
+  ],
+  "flagged_two_word_prefixes_gt_20pct": {},
+  "flagged_three_word_prefixes_gt_20pct": {},
+  "verbatim_12gram_hits": [],
+  "spot_check_12_pairs": [
+    {
+      "pair_index": 3,
+      "source_doc": "sebi_aif_2012",
+      "question_type": "factual",
+      "response_words": 40,
+      "instruction": "Which sectors qualify for Category I Alternative Investment Fund registration under the 2012 framework?",
+      "response": "Category I covers funds targeting start-ups, early-stage businesses, social ventures, SMEs, infrastructure, or other areas deemed socially or economically desirable by authorities. Sub-categories include venture capital funds, SME funds, angel funds, social impact funds, infrastructure funds, and special situation funds."
+    },
+    {
+      "pair_index": 5,
+      "source_doc": "sebi_aif_2012",
+      "question_type": "procedural",
+      "response_words": 48,
+      "instruction": "Describe how an applicant submits a complete AIF registration application under the First Schedule guidelines.",
+      "response": "The applicant must use the prescribed registration form and file it together with all required supporting documents in compliance with the regulations. Every page needs to be legible, numbered, and originally signed or stamped, with lengthier details attached on separate sheets so the Board can evaluate the filing."
+    },
+    {
+      "pair_index": 13,
+      "source_doc": "sebi_mutual_funds_2026",
+      "question_type": "procedural",
+      "response_words": 47,
+      "instruction": "Explain the steps required for a trustee company to appoint an asset management company.",
+      "response": "First, the asset management company must satisfy the fit-and-proper, track-record, and net-worth eligibility criteria and obtain SEBI's approval under Regulation 16(4). Once approved, the trustee company must secure prior Board approval before appointing the AMC and executing a formal investment management agreement incorporating the Third Schedule clauses."
+    },
+    {
+      "pair_index": 15,
+      "source_doc": "sebi_mutual_funds_2026",
+      "question_type": "procedural",
+      "response_words": 43,
+      "instruction": "Summarize how a sponsor can disassociate from an asset management company and its mutual fund.",
+      "response": "A sponsor wishing to step away must first obtain SEBI's approval and follow the regulatory procedure specified by the Board. After disassociation, the existing asset management company is permitted to take over the sponsor role for that mutual fund under the applicable conditions."
+    },
+    {
+      "pair_index": 19,
+      "source_doc": "sebi_insider_trading_2015",
+      "question_type": "factual",
+      "response_words": 45,
+      "instruction": "For how many years must a company preserve its structured digital database of UPSI sharing?",
+      "response": "Organizations are required to preserve the structured digital database for at least eight years after the completion of the underlying transactions. If SEBI notifies the entity of an investigation or enforcement proceeding, the relevant entries must be retained even longer until those proceedings formally conclude."
+    },
+    {
+      "pair_index": 24,
+      "source_doc": "sebi_insider_trading_2015",
+      "question_type": "procedural",
+      "response_words": 49,
+      "instruction": "List key safeguards a listed company must build into its Code of Fair Disclosure for UPSI.",
+      "response": "The company must promptly and uniformly disclose UPSI that affects price discovery, appoint a senior chief investor relations officer, and address news queries fairly. It must also ensure analysts do not receive non-public data, record investor-meeting transcripts where appropriate, and restrict internal UPSI access strictly to a need-to-know basis."
+    },
+    {
+      "pair_index": 36,
+      "source_doc": "sebi_portfolio_managers_2020",
+      "question_type": "comparative",
+      "response_words": 54,
+      "instruction": "Juxtapose the minimum ticket size of a Portfolio Management Service against that of an Alternative Investment Fund.",
+      "response": "Under the 2020 PMS Regulations, the standard minimum investment per client is fifty lakh rupees, waived only for accredited investors under proper disclosure. By contrast, an AIF sets a higher entry bar of one crore rupees for outside investors, reducing to twenty-five lakh rupees solely for employees or directors of the fund or manager."
+    },
+    {
+      "pair_index": 37,
+      "source_doc": "sebi_investment_advisers_2013",
+      "question_type": "factual",
+      "response_words": 42,
+      "instruction": "List the personal financial details an investment adviser must collect during client risk profiling.",
+      "response": "Regulation 16 requires advisers to gather the client's age, investment objectives including horizon and purpose, income details, and existing investments or assets. Advisers must also record the client's risk appetite or tolerance alongside any outstanding liabilities or borrowing obligations before recommending investments."
+    },
+    {
+      "pair_index": 40,
+      "source_doc": "sebi_investment_advisers_2013",
+      "question_type": "procedural",
+      "response_words": 42,
+      "instruction": "Describe how an investment adviser verifies that a proposed recommendation is suitable for a client.",
+      "response": "The adviser must follow a documented selection process that evaluates investments against the client's stated financial situation and investment goals. It must also confirm that it understands the product's underlying risks and ensure every recommended security matches the client's verified risk profile."
+    },
+    {
+      "pair_index": 41,
+      "source_doc": "sebi_investment_advisers_2013",
+      "question_type": "procedural",
+      "response_words": 47,
+      "instruction": "Summarize the process for keeping client risk assessments current over time.",
+      "response": "Initially, the adviser collects all six mandatory financial and personal inputs and applies a structured process to measure the client's willingness and ability to bear risk. Over the course of the advisory relationship, the adviser must periodically update that risk assessment so advice reflects evolving client circumstances."
+    },
+    {
+      "pair_index": 43,
+      "source_doc": "sebi_investment_advisers_2013",
+      "question_type": "comparative",
+      "response_words": 46,
+      "instruction": "Differentiate between the segregation obligations of individual investment advisers and institutional advisers.",
+      "response": "Under the updated Regulation 22, an individual investment adviser is completely prohibited from offering distribution services, and their family cannot distribute to the adviser's clients. Previously, banks, NBFCs, and corporate entities offering both services had to structurally segregate their advisory arm from distribution or execution desks."
+    },
+    {
+      "pair_index": 46,
+      "source_doc": "sebi_research_analysts_2014",
+      "question_type": "factual",
+      "response_words": 45,
+      "instruction": "What blackout window restricts a research analyst from trading in securities they recommend?",
+      "response": "Under Regulation 16(2), independent analysts, part-time analysts, analysts employed by a research entity, and their associates may not trade in any security they follow or recommend during a specific window. That restriction runs from thirty days before the research report's publication until five days afterward."
+    }
+  ],
+  "all_gates_passed": true
+}
