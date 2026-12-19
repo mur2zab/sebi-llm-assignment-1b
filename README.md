@@ -1,45 +1,48 @@
-# Assignment 1B — Domain LLM Adaptation & Production Optimization (V3: SEBI Regulatory Compliance)
+# Assignment 1B · SEBI regulatory Q&A
 
-Everything needed to complete, run, and submit **Assignment 1B** is prepared in this folder.
+This repository contains the source corpus, validated instruction data, an executed GPU notebook, an HTML export, and a local dataset audit page. The notebook was run on a free Colab Tesla T4 using float16 because that GPU does not provide native bfloat16 support.
 
-## What Is Already Completed & Verified Locally
-| Deliverable / Artifact | Status | Details |
-| :--- | :---: | :--- |
-| `domain_corpus/*.txt` | **Done & Verified** | 6 official SEBI PDFs extracted page-by-page (`425` raw pages → `423` cleaned pages, `138,737` words, passes `≥ 300` pages). |
-| `corpus_stats.json` | **Done & Verified** | Exact before/after cleaning stats for Part A Step 1. |
-| `instruction_dataset.jsonl` | **Done & Verified** | **54 grounded, paraphrased Q&A pairs** (`instruction` & `response` keys only). All quality gates passed (`avg=44.69` words, `min=36`, all 2 sentences, `0` verbatim 12-gram copies, `0` templates `> 20%`, balanced `18` factual / `18` procedural / `18` comparative across all 6 docs). |
-| `train_dataset.jsonl` / `eval_dataset.jsonl` | **Done & Verified** | Fixed-seed (`42`) 80/20 split: **43 train / 11 eval**. |
-| `dataset_audit.json` | **Done & Verified** | Full automated audit report + seeded 12-pair spot-check. |
-| `Assignment_1B_SEBI_V3.ipynb` | **Built & Syntax-Checked** | 28 cells (12 code cells) covering Parts A, B, C, and the Optional Extension. Auto-detects T4 vs A100 VRAM, picks target/draft models (`Qwen2.5-3B` or `7B` + `0.5B` draft), and applies the matching cost rate (`₹3.50/hr` or `₹12.00/hr`). |
+## Submission files
 
-## What Remains to Run on a CUDA GPU (BITS Lab / Google Colab)
-Because `bitsandbytes` 4-bit NF4 QLoRA and CUDA VRAM/throughput benchmarking cannot run on macOS CPU/MPS, execute the notebook on a CUDA GPU:
+- [Executed notebook](Assignment_1B_SEBI_V3.ipynb)
+- [HTML export](Assignment_1B_SEBI_V3.html)
+- [Instruction dataset](instruction_dataset.jsonl)
+- [Corpus text files](domain_corpus/)
+- [Twelve-pair manual source review](SAMPLE_REVIEW.md)
+- [Generated-answer factual review](MODEL_OUTPUT_REVIEW.md)
 
-1. **Upload these files** to the same working directory on Colab / BITS Lab:
-   * `Assignment_1B_SEBI_V3.ipynb`
-   * `corpus_stats.json`
-   * `dataset_audit.json`
-   * `instruction_dataset.jsonl`
-   * `train_dataset.jsonl`
-   * `eval_dataset.jsonl`
-   * `domain_corpus/` folder (all 6 `.txt` files)
-2. **Run all cells** top-to-bottom (`Runtime -> Run all` on Colab, or execute sequentially in Jupyter on BITS Lab).
-3. **Personalize the 3 short markdown commentary blocks** with your real measured outputs (reflecting your own understanding):
-   * **Part B3:** Baseline vs. Adapter side-by-side analysis
-   * **Part C Step 1:** ~100-word decoding strategy recommendation citing specific output rows
-   * **Part C Step 3:** 2–3 sentence deployment recommendation citing measured VRAM, tok/s, and `₹ / 1M tokens`
-4. **Export the executed notebook to HTML:**
-   ```bash
-   jupyter nbconvert --to html Assignment_1B_SEBI_V3.ipynb
-   ```
+## Assignment coverage
 
-## Final 4 Submission Deliverables
-1. `Assignment_1B_SEBI_V3.ipynb` (with outputs)
-2. `Assignment_1B_SEBI_V3.html` (with outputs visible)
-3. `instruction_dataset.jsonl`
-4. `domain_corpus/*.txt`
+| Requirement | Evidence |
+| --- | --- |
+| At least five PDFs and 300 pages | Six official source PDFs; 425 extracted raw pages and 423 cleaned pages. |
+| Dataset and quality checks | 54 instruction/answer pairs (43 train, 11 evaluation), six documents, and 18 each of factual, procedural, and comparative questions. All answers meet the 30-word minimum; no template prefix exceeds 20%; the current verbatim 12-gram audit reports zero hits. |
+| Sampled answer verification | Twelve seeded dataset pairs were manually checked against their source text; six were revised. Details and limitations are in `SAMPLE_REVIEW.md`. |
+| Baseline and adapter | Executed QLoRA run: train loss 3.424, evaluation loss 2.509, peak training VRAM 3.88 GB. Baseline/adapter outputs are compared in the notebook; three generated prompt pairs were manually reviewed and revealed factual errors. |
+| Decoding and production economics | Includes decoding-strategy timings, speculative-decoding comparison, and ten-prompt VRAM, throughput and estimated cost measurements. Values and caveats are discussed in the notebook. |
+| Final export | HTML was exported from the executed notebook with outputs. |
 
-## Reproducible Local Scripts
-* `prepare_corpus.py` — extracts and cleans `raw_pdfs/*.pdf` into `domain_corpus/*.txt` + `corpus_stats.json`
-* `build_and_validate_dataset.py` — generates and audits `instruction_dataset.jsonl`, `train_dataset.jsonl`, `eval_dataset.jsonl`, and `dataset_audit.json`
-* `generate_notebook.py` — builds `Assignment_1B_SEBI_V3.ipynb`
+## Local audit explorer
+
+The local audit and explorer use only the Python standard library. From the repository root:
+
+```bash
+python3 local_audit.py --check
+python3 local_audit.py
+```
+
+Open [http://127.0.0.1:8765/](http://127.0.0.1:8765/). The page is read-only and its dataset checks do not establish regulatory correctness.
+
+## Rebuild and export
+
+`generate_notebook.py` creates the unexecuted notebook. Regenerating it replaces saved outputs, so retain the executed notebook first. To export an executed notebook after making changes:
+
+```bash
+python3 export_executed_notebook.py Assignment_1B_SEBI_V3.ipynb
+```
+
+The run uses an assumed rate of ₹3.50/hour for estimates; those figures are not actual Colab charges. Although the data gates pass, manual model-output review found invented or omitted regulatory claims. The model is not suitable for unsupervised regulatory advice.
+
+## Contributions and review scope
+
+See [CONTRIBUTIONS.md](CONTRIBUTIONS.md), [SAMPLE_REVIEW.md](SAMPLE_REVIEW.md), and [MODEL_OUTPUT_REVIEW.md](MODEL_OUTPUT_REVIEW.md). The assignment brief says submitted work must reflect the student's own understanding; personally review and rewrite the analysis before submission.
