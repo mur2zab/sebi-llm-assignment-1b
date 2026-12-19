@@ -27,7 +27,7 @@
     "source_doc": "sebi_aif_2012",
     "question_type": "procedural",
     "instruction": "Describe how an applicant submits a complete AIF registration application under the First Schedule guidelines.",
-    "response": "The applicant must use the prescribed registration form and file it together with all required supporting documents in compliance with the regulations. Every page needs to be legible, numbered, and originally signed or stamped, with lengthier details attached on separate sheets so the Board can evaluate the filing."
+    "response": "Use the prescribed form, provide legible answers and number and sign or stamp each page. Attach numbered sheets for additional details, sign with original signatures and include the application fee specified in the Second Schedule."
   },
   {
     "source_doc": "sebi_aif_2012",
@@ -75,7 +75,7 @@
     "source_doc": "sebi_mutual_funds_2026",
     "question_type": "procedural",
     "instruction": "Explain the steps required for a trustee company to appoint an asset management company.",
-    "response": "First, the asset management company must satisfy the fit-and-proper, track-record, and net-worth eligibility criteria and obtain SEBI's approval under Regulation 16(4). Once approved, the trustee company must secure prior Board approval before appointing the AMC and executing a formal investment management agreement incorporating the Third Schedule clauses."
+    "response": "The sponsor selects the asset manager, unless the trust deed authorizes trustees to make that choice, and the selected company must receive SEBI approval under Regulation 16(4). The trustees then formalize the relationship through an investment management agreement containing Third Schedule provisions, with its draft submitted alongside the trust deed."
   },
   {
     "source_doc": "sebi_mutual_funds_2026",
@@ -87,7 +87,7 @@
     "source_doc": "sebi_mutual_funds_2026",
     "question_type": "procedural",
     "instruction": "Summarize how a sponsor can disassociate from an asset management company and its mutual fund.",
-    "response": "A sponsor wishing to step away must first obtain SEBI's approval and follow the regulatory procedure specified by the Board. After disassociation, the existing asset management company is permitted to take over the sponsor role for that mutual fund under the applicable conditions."
+    "response": "The sponsor needs Board approval and must follow the manner specified by the Board. The existing asset management company may become sponsor subject to Board conditions, or another entity may do so if it cannot. Shareholding must remain below ten percent per shareholder and at least two-thirds of the company board must be independent."
   },
   {
     "source_doc": "sebi_mutual_funds_2026",
@@ -141,7 +141,7 @@
     "source_doc": "sebi_insider_trading_2015",
     "question_type": "procedural",
     "instruction": "List key safeguards a listed company must build into its Code of Fair Disclosure for UPSI.",
-    "response": "The company must promptly and uniformly disclose UPSI that affects price discovery, appoint a senior chief investor relations officer, and address news queries fairly. It must also ensure analysts do not receive non-public data, record investor-meeting transcripts where appropriate, and restrict internal UPSI access strictly to a need-to-know basis."
+    "response": "The company should promptly share credible price-sensitive information uniformly, correct selective disclosure and designate a chief investor relations officer. It should respond fairly to news queries, avoid sharing UPSI with analysts and develop practices for publishing meeting records. Internal handling should follow the need-to-know principle."
   },
   {
     "source_doc": "sebi_insider_trading_2015",
@@ -212,8 +212,8 @@
   {
     "source_doc": "sebi_portfolio_managers_2020",
     "question_type": "comparative",
-    "instruction": "Juxtapose the minimum ticket size of a Portfolio Management Service against that of an Alternative Investment Fund.",
-    "response": "Under the 2020 PMS Regulations, the standard minimum investment per client is fifty lakh rupees, waived only for accredited investors under proper disclosure. By contrast, an AIF sets a higher entry bar of one crore rupees for outside investors, reducing to twenty-five lakh rupees solely for employees or directors of the fund or manager."
+    "instruction": "Compare the minimum investment for a portfolio management client with the exceptions in the 2020 regulations.",
+    "response": "The standard minimum is fifty lakh rupees for new clients and fresh investments by existing clients. Accredited investors can be exempt subject to appropriate disclosure and agreed terms, and the minimum does not apply to a co-investment portfolio manager."
   },
   {
     "source_doc": "sebi_investment_advisers_2013",
@@ -255,7 +255,7 @@
     "source_doc": "sebi_investment_advisers_2013",
     "question_type": "comparative",
     "instruction": "Differentiate between the segregation obligations of individual investment advisers and institutional advisers.",
-    "response": "Under the updated Regulation 22, an individual investment adviser is completely prohibited from offering distribution services, and their family cannot distribute to the adviser's clients. Previously, banks, NBFCs, and corporate entities offering both services had to structurally segregate their advisory arm from distribution or execution desks."
+    "response": "An individual adviser cannot provide distribution services, and family members cannot distribute to that adviser's clients or advise clients receiving family distribution services. Non-individual advisers must segregate advisory and distribution services at the client level across the group, so the same client cannot receive both."
   },
   {
     "source_doc": "sebi_investment_advisers_2013",
